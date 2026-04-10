@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>深圳中考一键估分系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            min-height: 100vh;
+            padding-bottom: 30px;
+        }
+
+        /* 顶部导航 */
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #2E7D32 100%);
+            padding: 15px 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 20px rgba(76, 175, 80, 0.3);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .brand {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .countdown-box {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .countdown-label {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .countdown-num {
+            background: white;
+            color: #4CAF50;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .countdown-unit {
+            font-size: 12px;
+        }
+
+        /* 搜索栏 */
+        .search-section {
+            padding: 15px 20px;
+            background: white;
+            margin: 15px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            border-radius: 25px;
+            padding: 10px 15px;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 14px;
+            outline: none;
+            color: #333;
+        }
+
+        .search-box input::placeholder {
+            color: #999;
+        }
+
+        .search-btn {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* 广告横幅 */
+        .banner {
+            margin: 0 15px 15px;
+            background: linear-gradient(135deg, #FF9800 0%, #F57C00 100%);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .banner-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner-subtitle {
+            font-size: 13px;
+            opacity: 0.95;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .banner-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: white;
+            color: #F57C00;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* 快捷入口 */
+        .quick-menu {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            padding: 0 15px;
+            margin-bottom: 15px;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 16px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .menu-item:active {
+            transform: scale(0.95);
+        }
+
+        .menu-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-size: 24px;
+        }
+
+        .menu-text {
+            font-size: 13px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        /* 核心功能区 */
+        .feature-section {
+            padding: 0 15px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #4CAF50, #2E7D32);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .feature-text h3 {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .feature-text p {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .feature-btn {
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .feature-btn:active {
+            opacity: 0.9;
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: flex-end;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 24px 24px 0 0;
+            overflow: hidden;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            background: #f5f5f5;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: none;
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: calc(90vh - 70px);
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-label .required {
+            color: #f44336;
+        }
+
+        .form-select, .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s;
+            background: white;
+        }
+
+        .form-select:focus, .form-input:focus {
+            border-color: #4CAF50;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .score-item {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .score-item:focus-within {
+            border-color: #4CAF50;
+            background: white;
+        }
+
+        .score-item label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .score-item input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            outline: none;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4CAF50, #2E7D32);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* 结果展示 */
+        .result-section {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .result-title {
+            font-size: 14px;
+            color: #2E7D32;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+
+        .result-item {
+            background: white;
+            padding: 15px 10px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .result-item .label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .result-item .value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #4CAF50;
+        }
+
+        .result-item .unit {
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 学校推荐列表 */
+        .school-list {
+            margin-top: 20px;
+        }
+
+        .school-list-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .school-item {
+            background: white;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .school-info {
+            flex: 1;
+        }
+
+        .school-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+
+        .school-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+            color: #666;
+        }
+
+        .school-tag {
+            background: #E8F5E9;
+            color: #2E7D32;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .school-score {
+            text-align: right;
+        }
+
+        .school-score .score {
+            font-size: 18px;
+            font-weight: bold;
+            color: #FF9800;
+        }
+
+        .school-score .label {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .strategy-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 8px;
+        }
+
+        .strategy-chong {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+
+        .strategy-ben {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+
+        .strategy-bao {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        /* 标签页 */
+        .tabs {
+            display: flex;
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 4px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            background: transparent;
+        }
+
+        .tab.active {
+            background: white;
+            color: #4CAF50;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        /* 说明文字 */
+        .tips {
+            background: #FFF8E1;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        .tips-title {
+            font-size: 14px;
+            color: #F57C00;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .tips-content {
+            font-size: 13px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #e0e0e0;
+            border-top-color: #4CAF50;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* 隐藏类 */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航 -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">📚</div>
+            <div class="brand">深圳中考<br>一键估分</div>
+        </div>
+        <div class="countdown-box">
+            <span class="countdown-label">距离中考</span>
+            <span class="countdown-num" id="countdown">76</span>
+            <span class="countdown-unit">天</span>
+        </div>
+    </header>
+
+    <!-- 广告横幅 -->
+    <div class="banner" onclick="openLecturePoster()" style="cursor: pointer;">
+        <div class="banner-title">🎯 线下手把手志愿填报指导</div>
+        <div class="banner-subtitle">深圳各大高中定制化分析解读 · 到场即可领取资料</div>
+        <button class="banner-btn" onclick="event.stopPropagation(); openLecturePoster()">立即预约讲座 →</button>
+    </div>
+
+    <!-- 讲座海报模态框 -->
+    <div class="modal" id="lectureModal">
+        <div class="modal-content" style="max-height: 95vh;">
+            <div class="modal-header">
+                <span class="modal-title">2026科翰教育中考志愿填报公益讲座</span>
+                <button class="modal-close" onclick="closeLectureModal()">×</button>
+            </div>
+            <div class="modal-body" style="padding: 0; text-align: center;">
+                <img src="4.讲座预约竖屏.jpg" alt="讲座预约海报" style="width: 100%; max-width: 375px; height: auto; display: block; margin: 0 auto;">
+            </div>
+        </div>
+    </div>
+
+    <!-- 快捷入口 -->
+    <div class="quick-menu">
+        <div class="menu-item" onclick="showToast('资料库功能开发中')">
+            <div class="menu-icon">📁</div>
+            <div class="menu-text">资料库</div>
+        </div>
+        <div class="menu-item" onclick="showToast('查学校功能开发中')">
+            <div class="menu-icon">🏫</div>
+            <div class="menu-text">查学校</div>
+        </div>
+        <div class="menu-item" onclick="showToast('指标查询功能开发中')">
+            <div class="menu-icon">📊</div>
+            <div class="menu-text">指标查询</div>
+        </div>
+        <div class="menu-item" onclick="showToast('自主招生功能开发中')">
+            <div class="menu-icon">📝</div>
+            <div class="menu-text">自主招生</div>
+        </div>
+    </div>
+
+    <!-- 核心功能区 -->
+    <div class="feature-section">
+        <!-- 模考估志愿 -->
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-title">
+                    <div class="feature-icon">🎯</div>
+                    <div class="feature-text">
+                        <h3>模考估志愿</h3>
+                        <p>根据模考成绩推荐报考志愿学校</p>
+                    </div>
+                </div>
+            </div>
+            <p style="font-size: 13px; color: #666; margin-bottom: 15px; line-height: 1.5;">
+                基于过往模考成绩，采用排名换算法，反向推算等值中考分。输入考试成绩立即评估，智能推荐适合的高中学校。
+            </p>
+            <button class="feature-btn" onclick="openModal('total')">
+                输入考试成绩立即评估 →
+            </button>
+        </div>
+
+        <!-- 专属学情检测 -->
+        <div class="feature-card">
+            <div class="feature-header">
+                <div class="feature-title">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #2196F3, #1565C0);">📋</div>
+                    <div class="feature-text">
+                        <h3>专属学情检测</h3>
+                        <p>为您换算中考大概率考分</p>
+                    </div>
+                </div>
+            </div>
+            <p style="font-size: 13px; color: #666; margin-bottom: 15px; line-height: 1.5;">
+                单科换算求和，精准定位学科强弱。输入各科模考成绩，获取详细学情诊断报告，了解提分空间和备考建议。
+            </p>
+            <button class="feature-btn" style="background: linear-gradient(135deg, #2196F3, #1565C0);" onclick="openModal('single')">
+                立即评估 →
+            </button>
+        </div>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer">
+        <p>科翰求索全日制 · 2026深圳中考一键估分系统</p>
+        <p style="margin-top: 5px;">数据仅供参考，请以官方发布为准</p>
+    </div>
+
+    <!-- 模态框 - 总分评估 -->
+    <div class="modal" id="modalTotal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">模考估志愿（总分换算）</span>
+                <button class="modal-close" onclick="closeModal('total')">×</button>
+            </div>
+            <div class="modal-body">
+                <!-- 户籍选择 -->
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab(this, 'ac')">AC类（深户）</button>
+                    <button class="tab" onclick="switchTab(this, 'd')">D类（非深户）</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">考试场次 <span class="required">*</span></label>
+                    <select class="form-select" id="totalExam">
+                        <option value="">请选择考试场次</option>
+                        <option value="福田15校联考">福田15校联考</option>
+                        <option value="34校联考">34校联考</option>
+                        <option value="大鹏新区期末">大鹏新区期末</option>
+                        <option value="龙岗区期末">龙岗区期末</option>
+                        <option value="龙华区期末">龙华区期末</option>
+                        <option value="宝安区期末">宝安区期末</option>
+                        <option value="盐田区期末">盐田区期末</option>
+                        <option value="光明区期末">光明区期末</option>
+                        <option value="罗湖区期末">罗湖区期末</option>
+                        <option value="福田区期末">福田区期末</option>
+                        <option value="龙岗46校一模">龙岗46校一模</option>
+                        <option value="育才集团一模">育才集团一模</option>
+                        <option value="南外一模">南外一模</option>
+                        <option value="深高级一模">深高级一模</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">模考总分（不含体育&实验）</label>
+                    <input type="number" class="form-input" id="totalScore" placeholder="请输入模考总分">
+                </div>
+
+                <div class="score-grid">
+                    <div class="form-group">
+                        <label class="form-label">体育估分</label>
+                        <input type="number" class="form-input" id="peScore" placeholder="0-50" max="50">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">实验估分</label>
+                        <input type="number" class="form-input" id="expScore" placeholder="0-20" max="20">
+                    </div>
+                </div>
+
+                <button class="submit-btn" onclick="calculateTotal()">开始评估</button>
+
+                <!-- 结果区域 -->
+                <div id="totalResult" class="hidden">
+                    <div class="result-section">
+                        <div class="result-title">📊 评估结果</div>
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="label">模考等级</div>
+                                <div class="value" id="resultLevel">--</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="label">等效2025中考分</div>
+                                <div class="value" id="result2025">--</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="label">2026中考估分</div>
+                                <div class="value" id="result2026">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="school-list">
+                        <div class="school-list-title">🎓 推荐志愿学校</div>
+                        <div id="schoolList"></div>
+                    </div>
+
+                    <div class="tips">
+                        <div class="tips-title">💡 填报建议</div>
+                        <div class="tips-content" id="totalTips">
+                            根据您的模考成绩，建议采用"冲稳保"策略填报志愿。前3志愿可适当冲高，中间志愿保持本位，后3志愿确保保底。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading" id="totalLoading">
+                    <div class="spinner"></div>
+                    <p>正在分析数据...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 - 单科评估 -->
+    <div class="modal" id="modalSingle">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">专属学情检测（单科换算）</span>
+                <button class="modal-close" onclick="closeModal('single')">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="tabs">
+                    <button class="tab active" onclick="switchTab(this, 'ac')">AC类（深户）</button>
+                    <button class="tab" onclick="switchTab(this, 'd')">D类（非深户）</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">考试场次 <span class="required">*</span></label>
+                    <select class="form-select" id="singleExam">
+                        <option value="">请选择考试场次</option>
+                        <option value="福田15校联考">福田15校联考</option>
+                        <option value="34校联考">34校联考</option>
+                        <option value="大鹏新区期末">大鹏新区期末</option>
+                        <option value="龙岗区期末">龙岗区期末</option>
+                        <option value="龙华区期末">龙华区期末</option>
+                        <option value="宝安区期末">宝安区期末</option>
+                        <option value="盐田区期末">盐田区期末</option>
+                        <option value="光明区期末">光明区期末</option>
+                        <option value="罗湖区期末">罗湖区期末</option>
+                        <option value="福田区期末">福田区期末</option>
+                        <option value="龙岗46校一模">龙岗46校一模</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">各科成绩（输入模考分数）</label>
+                    <div class="score-grid">
+                        <div class="score-item">
+                            <label>语文（120分）</label>
+                            <input type="number" id="scoreChinese" placeholder="0-120" max="120">
+                        </div>
+                        <div class="score-item">
+                            <label>数学（100分）</label>
+                            <input type="number" id="scoreMath" placeholder="0-100" max="100">
+                        </div>
+                        <div class="score-item" style="grid-column: span 2;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                                <label>英语</label>
+                                <div style="display: flex; gap: 10px; font-size: 11px;">
+                                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                                        <input type="radio" name="englishType" value="100" checked onchange="toggleEnglishMax(this)" style="width: auto;"> 含听说(100分)
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 4px; cursor: pointer;">
+                                        <input type="radio" name="englishType" value="75" onchange="toggleEnglishMax(this)" style="width: auto;"> 不含听说(75分)
+                                    </label>
+                                </div>
+                            </div>
+                            <input type="number" id="scoreEnglish" placeholder="请输入英语分数" max="100">
+                            <div id="englishHint" style="font-size: 11px; color: #999; margin-top: 4px;">当前满分：100分（含英语听说）</div>
+                        </div>
+                        <div class="score-item">
+                            <label>物理（70分）</label>
+                            <input type="number" id="scorePhysics" placeholder="0-70" max="70">
+                        </div>
+                        <div class="score-item">
+                            <label>化学（50分）</label>
+                            <input type="number" id="scoreChemistry" placeholder="0-50" max="50">
+                        </div>
+                        <div class="score-item">
+                            <label>历史（70分）</label>
+                            <input type="number" id="scoreHistory" placeholder="0-70" max="70">
+                        </div>
+                        <div class="score-item">
+                            <label>道法（50分）</label>
+                            <input type="number" id="scorePolitics" placeholder="0-50" max="50">
+                        </div>
+                        <div class="score-item">
+                            <label>体育（50分）</label>
+                            <input type="number" id="scorePE" placeholder="0-50" max="50">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">实验估分</label>
+                    <input type="number" class="form-input" id="singleExpScore" placeholder="0-20" max="20">
+                </div>
+
+                <button class="submit-btn" onclick="calculateSingle()">开始检测</button>
+
+                <!-- 结果区域 -->
+                <div id="singleResult" class="hidden">
+                    <div class="result-section">
+                        <div class="result-title">📊 学情诊断报告</div>
+                        <div class="result-grid">
+                            <div class="result-item">
+                                <div class="label">模考总分</div>
+                                <div class="value" id="singleTotal">--</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="label">预估等级</div>
+                                <div class="value" id="singleLevel">--</div>
+                            </div>
+                            <div class="result-item">
+                                <div class="label">2026中考估分</div>
+                                <div class="value" id="singleEstimate">--</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="school-list">
+                        <div class="school-list-title">📈 学科强弱分析</div>
+                        <div id="subjectAnalysis"></div>
+                    </div>
+
+                    <div class="school-list">
+                        <div class="school-list-title">🎓 推荐志愿学校</div>
+                        <div id="singleSchoolList"></div>
+                    </div>
+
+                    <div class="tips">
+                        <div class="tips-title">💡 提分建议</div>
+                        <div class="tips-content" id="singleTips">
+                            根据各科成绩分析，建议您重点关注薄弱科目，合理分配复习时间。
+                        </div>
+                    </div>
+                </div>
+
+                <div class="loading" id="singleLoading">
+                    <div class="spinner"></div>
+                    <p>正在分析学情...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 考试数据
+        const examData = {
+            "福田15校联考": { a_plus: 481.75, a: 425.0, b_plus: 359.5, b: 261.0 },
+            "34校联考": { a_plus: 471.3, a: 415.75, b_plus: 358.0, b: 271.25 },
+            "大鹏新区期末": { a_plus: 519.58, a: 472.39, b_plus: 408.1, b: 307.08 },
+            "龙岗区期末": { a_plus: 514.0, a: 465.8, b_plus: 399.3, b: 298.7 },
+            "龙华区期末": { a_plus: 517.4, a: 470.3, b_plus: 410.0, b: 310.25 },
+            "宝安区期末": { a_plus: 519.58, a: 472.39, b_plus: 408.1, b: 307.08 },
+            "盐田区期末": { a_plus: 508.0, a: 450.7, b_plus: 378.2, b: 280.2 },
+            "光明区期末": { a_plus: 505.0, a: 452.0, b_plus: 383.0, b: 278.0 },
+            "罗湖区期末": { a_plus: 515.75, a: 463.15, b_plus: 397.75, b: 298.1 },
+            "福田区期末": { a_plus: 505.0, a: 452.0, b_plus: 383.0, b: 278.0 },
+            "龙岗46校一模": { a_plus: 479.5, a: 427.5, b_plus: 366.0, b: 283.5 },
+            "育才集团一模": { a_plus: 506.5, a: 459.3, b_plus: 404.9, b: 321.7 },
+            "南外一模": { a_plus: 474.0, a: 423.5, b_plus: 366.0, b: 275.0 },
+            "深高级一模": { a_plus: 491.2, a: 437.0, b_plus: 396.0, b: 345.0 }
+        };
+
+        // 学校数据（AC类）
+        const schoolsData = [
+            { name: "深圳中学", area: "罗湖", level: "A+", score_ac: 574, score_d: 570 },
+            { name: "深圳实验", area: "南山", level: "A+", score_ac: 570, score_d: 569 },
+            { name: "深圳高级", area: "福田", level: "A+", score_ac: 569, score_d: 568 },
+            { name: "深圳外国语", area: "盐田", level: "A+", score_ac: 568, score_d: 566 },
+            { name: "红岭中学", area: "福田", level: "A头", score_ac: 565, score_d: 564 },
+            { name: "育才深云", area: "南山", level: "A头", score_ac: 564, score_d: 563 },
+            { name: "宝安中学", area: "宝安", level: "A头", score_ac: 564, score_d: 562 },
+            { name: "深大附中", area: "南山", level: "A头", score_ac: 562, score_d: 560 },
+            { name: "北师大附中", area: "南山", level: "A头", score_ac: 562, score_d: 560 },
+            { name: "深圳科高", area: "龙岗", level: "A头", score_ac: 560, score_d: 558 },
+            { name: "南外高", area: "南山", level: "A头", score_ac: 559, score_d: 558 },
+            { name: "深圳第二高级", area: "南山", level: "A头", score_ac: 557, score_d: 555 },
+            { name: "翠园中学", area: "罗湖", level: "A头", score_ac: 557, score_d: 555 },
+            { name: "龙城高", area: "龙岗", level: "A头", score_ac: 557, score_d: 554 },
+            { name: "南科大附", area: "宝安", level: "A头", score_ac: 556, score_d: 552 },
+            { name: "龙华高", area: "龙华", level: "A中", score_ac: 553, score_d: 551 },
+            { name: "人大附深", area: "大鹏", level: "A中", score_ac: 553, score_d: 541 },
+            { name: "深圳第二实验", area: "罗湖", level: "A中", score_ac: 550, score_d: 547 },
+            { name: "育才蛇口", area: "南山", level: "A中", score_ac: 549, score_d: 546 },
+            { name: "深外龙华", area: "龙华", level: "A中", score_ac: 549, score_d: 543 },
+            { name: "深实光明", area: "光明", level: "A中", score_ac: 549, score_d: 542 },
+            { name: "省实深圳", area: "龙岗", level: "A中", score_ac: 549, score_d: 540 },
+            { name: "新安中学", area: "宝安", level: "A中", score_ac: 549, score_d: 542 },
+            { name: "深大附实", area: "光明", level: "A中", score_ac: 548, score_d: 541 },
+            { name: "科高龙岗", area: "龙岗", level: "A中", score_ac: 547, score_d: 539 },
+            { name: "深高东", area: "坪山", level: "A中", score_ac: 546, score_d: 539 },
+            { name: "华中师附", area: "龙岗", level: "A中", score_ac: 545, score_d: 538 },
+            { name: "北理莫附", area: "龙岗", level: "A底", score_ac: 545, score_d: 537 },
+            { name: "东北师附深", area: "坪山", level: "A底", score_ac: 543, score_d: 534 },
+            { name: "南头中学", area: "南山", level: "A底", score_ac: 542, score_d: 536 },
+            { name: "中科附高", area: "光明", level: "A底", score_ac: 541, score_d: 538 },
+            { name: "盐高", area: "盐田", level: "A底", score_ac: 541, score_d: 530 },
+            { name: "格致中学", area: "龙华", level: "A底", score_ac: 541, score_d: 529 },
+            { name: "红山中学", area: "龙华", level: "A底", score_ac: 540, score_d: 532 },
+            { name: "龙实高", area: "龙岗", level: "A底", score_ac: 540, score_d: 532 },
+            { name: "港中深明德", area: "福田", level: "A底", score_ac: 539, score_d: 534 },
+            { name: "松岗中学", area: "宝安", level: "B+头", score_ac: 532, score_d: 527 },
+            { name: "福田中学", area: "福田", level: "B+头", score_ac: 532, score_d: 525 },
+            { name: "深高创新", area: "龙岗", level: "B+头", score_ac: 532, score_d: 519 },
+            { name: "罗湖外", area: "罗湖", level: "B+头", score_ac: 532, score_d: 519 },
+            { name: "宝一外", area: "宝安", level: "B+头", score_ac: 531, score_d: 521 },
+            { name: "深技大附", area: "坪山", level: "B+头", score_ac: 531, score_d: 519 },
+            { name: "深圳二外", area: "龙华", level: "B+头", score_ac: 530, score_d: 521 },
+            { name: "龙津中学", area: "宝安", level: "B+头", score_ac: 528, score_d: 504 },
+            { name: "西交利物浦外高", area: "福田", level: "B+头", score_ac: 524, score_d: 519 },
+            { name: "三高", area: "龙岗", level: "B+头", score_ac: 524, score_d: 514 },
+            { name: "深高理慧", area: "龙岗", level: "B+头", score_ac: 524, score_d: 496 },
+            { name: "罗湖高", area: "罗湖", level: "B+头", score_ac: 523, score_d: 518 },
+            { name: "红岭大鹏", area: "大鹏", level: "B+头", score_ac: 521, score_d: 501 },
+            { name: "燕川中学", area: "宝安", level: "B+头", score_ac: 521, score_d: 487 },
+            { name: "平冈中学", area: "龙岗", level: "B+中", score_ac: 519, score_d: 509 },
+            { name: "深高有为", area: "龙岗", level: "B+中", score_ac: 517, score_d: 491 },
+            { name: "深外弘知", area: "光明", level: "B+中", score_ac: 514, score_d: 503 },
+            { name: "西乡中学", area: "宝安", level: "B+中", score_ac: 513, score_d: 506 },
+            { name: "深高文博", area: "龙岗", level: "B+中", score_ac: 512, score_d: 482 },
+            { name: "深实崇文", area: "坪山", level: "B+中", score_ac: 511, score_d: 480 },
+            { name: "深实明理", area: "坪山", level: "B+中", score_ac: 511, score_d: 476 },
+            { name: "光明高级", area: "光明", level: "B+中", score_ac: 508, score_d: 495 },
+            { name: "龙华外高", area: "龙华", level: "B+中", score_ac: 507, score_d: 501 },
+            { name: "福海中学", area: "宝安", level: "B+中", score_ac: 507, score_d: 482 },
+            { name: "第七高级", area: "宝安", level: "B+中", score_ac: 504, score_d: 488 },
+            { name: "深实卓越", area: "坪山", level: "B+中", score_ac: 503, score_d: 474 },
+            { name: "第一职技", area: "福田", level: "B+中", score_ac: 503, score_d: 0 },
+            { name: "致理中学", area: "龙华", level: "B+中", score_ac: 501, score_d: 484 },
+            { name: "深实至臻", area: "坪山", level: "B+中", score_ac: 501, score_d: 483 },
+            { name: "深外博雅", area: "光明", level: "B+中", score_ac: 501, score_d: 479 }
+        ];
+
+        // 2025年中考等级线
+        const zhongkaoLevels = {
+            a_plus: 568,
+            a: 534,
+            b_plus: 485
+        };
+
+        let currentType = 'ac';
+
+        // 打开模态框
+        function openModal(type) {
+            document.getElementById('modal' + (type === 'total' ? 'Total' : 'Single')).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭模态框
+        function closeModal(type) {
+            document.getElementById('modal' + (type === 'total' ? 'Total' : 'Single')).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // 切换标签
+        function switchTab(btn, type) {
+            currentType = type;
+            btn.parentElement.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // 计算总分评估
+        function calculateTotal() {
+            const exam = document.getElementById('totalExam').value;
+            const score = parseFloat(document.getElementById('totalScore').value);
+            const pe = parseFloat(document.getElementById('peScore').value) || 0;
+            const exp = parseFloat(document.getElementById('expScore').value) || 0;
+
+            if (!exam || !score) {
+                showToast('请选择考试场次并输入模考总分');
+                return;
+            }
+
+            // 显示加载
+            document.getElementById('totalLoading').classList.add('active');
+            document.getElementById('totalResult').classList.add('hidden');
+
+            setTimeout(() => {
+                const examInfo = examData[exam];
+                let level, levelName;
+
+                // 判断等级
+                if (score >= examInfo.a_plus) {
+                    level = 'A+';
+                    levelName = 'A+';
+                } else if (score >= examInfo.a) {
+                    level = 'A';
+                    levelName = 'A';
+                } else if (score >= examInfo.b_plus) {
+                    level = 'B+';
+                    levelName = 'B+';
+                } else if (score >= examInfo.b) {
+                    level = 'B';
+                    levelName = 'B';
+                } else {
+                    level = 'C+';
+                    levelName = 'C+';
+                }
+
+                // 计算等效2025中考分（使用段位系数法简化）
+                let coefficient;
+                if (level === 'A+') coefficient = 0.95;
+                else if (level === 'A') coefficient = 0.88;
+                else if (level === 'B+') coefficient = 0.78;
+                else coefficient = 0.65;
+
+                const score2025 = Math.round(score / coefficient);
+                const score2026 = score2025 + 20; // 简单预估
+
+                // 显示结果
+                document.getElementById('resultLevel').textContent = levelName;
+                document.getElementById('result2025').textContent = score2025;
+                document.getElementById('result2026').textContent = score2026;
+
+                // 推荐学校
+                const targetScore = currentType === 'ac' ? score2026 : score2026 - 10;
+                const recommendations = getSchoolRecommendations(targetScore, level);
+
+                let schoolHtml = '';
+                recommendations.forEach((school, index) => {
+                    const strategyClass = index < 3 ? 'strategy-chong' : (index < 6 ? 'strategy-ben' : 'strategy-bao');
+                    const strategyText = index < 3 ? '适当冲高' : (index < 6 ? '本位志愿' : '保底志愿');
+                    const scoreField = currentType === 'ac' ? school.score_ac : school.score_d;
+
+                    schoolHtml += `
+                        <div class="school-item">
+                            <div class="school-info">
+                                <div class="school-name">${school.name}</div>
+                                <div class="school-meta">
+                                    <span>${school.area}</span>
+                                    <span class="school-tag">${school.level}</span>
+                                </div>
+                                <span class="strategy-tag ${strategyClass}">${strategyText}</span>
+                            </div>
+                            <div class="school-score">
+                                <div class="score">${scoreField}</div>
+                                <div class="label">录取分</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('schoolList').innerHTML = schoolHtml;
+
+                // 更新提示
+                let tipsText = '';
+                if (level === 'A+' || level === 'A') {
+                    tipsText = '您的成绩位于前列，建议大胆冲击四大、八大等名校。前2志愿可冲四大，3-5志愿选八大，6-8志愿选其他优质高中保底。';
+                } else if (level === 'B+') {
+                    tipsText = '您的成绩处于中上水平，建议采用"2冲4稳3保"策略。前2志愿可适当冲高，中间4志愿保持本位，后3志愿确保保底。';
+                } else {
+                    tipsText = '建议重点巩固基础，争取提升一个等级。志愿填报以保底为主，选择录取分数线相对较低的学校，确保有高中可读。';
+                }
+                document.getElementById('totalTips').textContent = tipsText;
+
+                // 隐藏加载，显示结果
+                document.getElementById('totalLoading').classList.remove('active');
+                document.getElementById('totalResult').classList.remove('hidden');
+            }, 800);
+        }
+
+        // 计算单科评估
+        function calculateSingle() {
+            const exam = document.getElementById('singleExam').value;
+            const chinese = parseFloat(document.getElementById('scoreChinese').value) || 0;
+            const math = parseFloat(document.getElementById('scoreMath').value) || 0;
+            const english = parseFloat(document.getElementById('scoreEnglish').value) || 0;
+            const englishMax = parseInt(document.querySelector('input[name="englishType"]:checked').value);
+            const physics = parseFloat(document.getElementById('scorePhysics').value) || 0;
+            const chemistry = parseFloat(document.getElementById('scoreChemistry').value) || 0;
+            const history = parseFloat(document.getElementById('scoreHistory').value) || 0;
+            const politics = parseFloat(document.getElementById('scorePolitics').value) || 0;
+            const pe = parseFloat(document.getElementById('scorePE').value) || 0;
+            const exp = parseFloat(document.getElementById('singleExpScore').value) || 0;
+
+            if (!exam) {
+                showToast('请选择考试场次');
+                return;
+            }
+
+            if (chinese + math + english + physics + chemistry + history + politics === 0) {
+                showToast('请至少输入一科成绩');
+                return;
+            }
+
+            // 显示加载
+            document.getElementById('singleLoading').classList.add('active');
+            document.getElementById('singleResult').classList.add('hidden');
+
+            setTimeout(() => {
+                // 计算总分（不含体育实验，英语按实际满分折算）
+                // 如果英语是75分制，按比例折算到100分制再参与计算
+                const englishNormalized = englishMax === 75 ? (english / 75 * 100) : english;
+                const total = chinese + math + englishNormalized + physics + chemistry + history + politics;
+                const totalWithPE = total + pe + exp;
+
+                // 简化学科分析
+                const subjects = [
+                    { name: '语文', score: chinese, max: 120 },
+                    { name: '数学', score: math, max: 100 },
+                    { name: '英语', score: english, max: 100 },
+                    { name: '物理', score: physics, max: 70 },
+                    { name: '化学', score: chemistry, max: 50 },
+                    { name: '历史', score: history, max: 70 },
+                    { name: '道法', score: politics, max: 50 }
+                ];
+
+                // 找出强弱科目
+                subjects.sort((a, b) => (b.score/b.max) - (a.score/a.max));
+                const strongSubjects = subjects.filter(s => s.score > 0).slice(0, 2);
+                const weakSubjects = subjects.filter(s => s.score > 0).slice(-2);
+
+                // 判断等级（简化）
+                let level, levelName;
+                const rate = total / 560;
+                if (rate >= 0.92) { level = 'A+'; levelName = 'A+'; }
+                else if (rate >= 0.85) { level = 'A'; levelName = 'A'; }
+                else if (rate >= 0.75) { level = 'B+'; levelName = 'B+'; }
+                else if (rate >= 0.60) { level = 'B'; levelName = 'B'; }
+                else { level = 'C+'; levelName = 'C+'; }
+
+                // 预估中考分
+                const estimate2026 = Math.round(totalWithPE * 1.05);
+
+                // 显示结果
+                document.getElementById('singleTotal').textContent = total;
+                document.getElementById('singleLevel').textContent = levelName;
+                document.getElementById('singleEstimate').textContent = estimate2026;
+
+                // 学科分析
+                let analysisHtml = '';
+                if (strongSubjects.length > 0) {
+                    analysisHtml += `<div style="margin-bottom: 15px;">
+                        <div style="color: #4CAF50; font-weight: 600; margin-bottom: 8px;">💪 优势科目</div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">`;
+                    strongSubjects.forEach(s => {
+                        const rate = ((s.score/s.max)*100).toFixed(1);
+                        analysisHtml += `<span class="school-tag" style="background: #E8F5E9; color: #2E7D32;">${s.name} ${s.score}分 (${rate}%)</span>`;
+                    });
+                    analysisHtml += `</div></div>`;
+                }
+                if (weakSubjects.length > 0) {
+                    analysisHtml += `<div>
+                        <div style="color: #f44336; font-weight: 600; margin-bottom: 8px;">📈 提升空间</div>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap;">`;
+                    weakSubjects.forEach(s => {
+                        const rate = ((s.score/s.max)*100).toFixed(1);
+                        analysisHtml += `<span class="school-tag" style="background: #FFEBEE; color: #C62828;">${s.name} ${s.score}分 (${rate}%)</span>`;
+                    });
+                    analysisHtml += `</div></div>`;
+                }
+                document.getElementById('subjectAnalysis').innerHTML = analysisHtml;
+
+                // 推荐学校
+                const targetScore = currentType === 'ac' ? estimate2026 : estimate2026 - 10;
+                const recommendations = getSchoolRecommendations(targetScore, level);
+
+                let schoolHtml = '';
+                recommendations.slice(0, 8).forEach((school, index) => {
+                    const strategyClass = index < 2 ? 'strategy-chong' : (index < 5 ? 'strategy-ben' : 'strategy-bao');
+                    const strategyText = index < 2 ? '适当冲高' : (index < 5 ? '本位志愿' : '保底志愿');
+                    const scoreField = currentType === 'ac' ? school.score_ac : school.score_d;
+
+                    schoolHtml += `
+                        <div class="school-item">
+                            <div class="school-info">
+                                <div class="school-name">${school.name}</div>
+                                <div class="school-meta">
+                                    <span>${school.area}</span>
+                                    <span class="school-tag">${school.level}</span>
+                                </div>
+                                <span class="strategy-tag ${strategyClass}">${strategyText}</span>
+                            </div>
+                            <div class="school-score">
+                                <div class="score">${scoreField}</div>
+                                <div class="label">录取分</div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                document.getElementById('singleSchoolList').innerHTML = schoolHtml;
+
+                // 提分建议
+                let tipsText = '';
+                if (weakSubjects.length > 0) {
+                    const weakNames = weakSubjects.map(s => s.name).join('、');
+                    tipsText = `根据分析，您的${weakNames}相对薄弱，建议优先补强。同时保持优势科目，争取总分提升20-30分。`;
+                } else {
+                    tipsText = '各科发展均衡，建议保持当前学习节奏，重点突破压轴题，争取更高分数。';
+                }
+                document.getElementById('singleTips').textContent = tipsText;
+
+                // 隐藏加载，显示结果
+                document.getElementById('singleLoading').classList.remove('active');
+                document.getElementById('singleResult').classList.remove('hidden');
+            }, 1000);
+        }
+
+        // 获取学校推荐
+        function getSchoolRecommendations(score, level) {
+            const scoreField = currentType === 'ac' ? 'score_ac' : 'score_d';
+
+            // 筛选分数附近的学校
+            let candidates = schoolsData.filter(s => {
+                const sScore = s[scoreField];
+                return sScore > 0 && Math.abs(sScore - score) <= 50;
+            });
+
+            // 按分数排序
+            candidates.sort((a, b) => b[scoreField] - a[scoreField]);
+
+            // 选择策略分布
+            const result = [];
+            // 冲高（高于当前分10-20分）
+            const chong = candidates.filter(s => s[scoreField] > score && s[scoreField] <= score + 25).slice(0, 3);
+            // 本位（附近10分）
+            const ben = candidates.filter(s => Math.abs(s[scoreField] - score) <= 15).slice(0, 4);
+            // 保底（低于当前分10-30分）
+            const bao = candidates.filter(s => s[scoreField] < score - 10 && s[scoreField] >= score - 40).slice(0, 3);
+
+            return [...chong, ...ben, ...bao].slice(0, 9);
+        }
+
+        // 打开讲座海报
+        function openLecturePoster() {
+            document.getElementById('lectureModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 关闭讲座海报
+        function closeLectureModal() {
+            document.getElementById('lectureModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // 搜索功能（已移除搜索框，保留函数备用）
+        function handleSearch() {
+            showToast('搜索功能开发中');
+        }
+
+        // 切换英语满分
+toggleEnglishMax = function(radio) {
+    const max = parseInt(radio.value);
+    const input = document.getElementById('scoreEnglish');
+    const hint = document.getElementById('englishHint');
+    input.max = max;
+    input.placeholder = '0-' + max;
+    if (max === 100) {
+        hint.textContent = '当前满分：100分（含英语听说）';
+        hint.style.color = '#999';
+    } else {
+        hint.textContent = '当前满分：75分（不含英语听说，仅笔试）';
+        hint.style.color = '#f57c00';
+    }
+    // 清空已输入的分数
+    input.value = '';
+};
+
+// Toast提示
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: rgba(0,0,0,0.8);
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                font-size: 14px;
+                z-index: 9999;
+            `;
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 2000);
+        }
+
+        // 倒计时更新
+        function updateCountdown() {
+            const targetDate = new Date('2026-06-26'); // 假设中考日期
+            const now = new Date();
+            const diff = Math.ceil((targetDate - now) / (1000 * 60 * 60 * 24));
+            document.getElementById('countdown').textContent = Math.max(0, diff);
+        }
+        updateCountdown();
+
+        // 点击模态框外部关闭
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        // 讲座模态框单独处理（点击图片不关闭）
+        document.getElementById('lectureModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLectureModal();
+            }
+        });
+    </script>
+</body>
+</html>
